@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include "Vector.h"
 #include "Matrix.h"
 #include "ShaderUtils.h"

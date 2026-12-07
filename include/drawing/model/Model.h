@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include "IDrawable.h"
+#include <glad/glad.h>
 
 class Model : public IDrawable
 {

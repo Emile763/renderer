@@ -1,8 +1,7 @@
 #pragma once
 #include <string>
-#include <GL/glew.h>
+#include<glad/glad.h>
 #include <GLFW/glfw3.h>
-#include <queue>
 #include "IInputHandler.h"
 #include "IFocusHandler.h"
 #include "Vector.h"

@@ -1,6 +1,6 @@
 #pragma once
 #include "Vector.h"
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <string>
 #include <vector>
 class Texture

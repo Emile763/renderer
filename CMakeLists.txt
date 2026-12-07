@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.0.0)
-project(Renderer LANGUAGES CXX)
+project(Renderer LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED YES)
@@ -11,14 +11,10 @@ set(CMAKE_CXX_FLAGS "-Wall -Wextra")
 set(CMAKE_CXX_FLAGS_DEBUG "-g")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 
-option(ONLY_LIBS "" ON)
-add_subdirectory(third-party/glew)
-
 set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-# Needed because glfw doesn't work with wayland
-set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
+
 add_subdirectory(third-party/glfw)
 
 add_executable("RendererApp" 
@@ -42,6 +38,7 @@ add_executable("RendererApp"
     src/texture/Texture.cpp
     src/window/Window.cpp
     third-party/stb/src/stb_image.cpp
+    third-party/glad/src/glad.c
     )
 file(COPY ./shaders DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 file(COPY ./models DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
@@ -60,6 +57,7 @@ target_include_directories("RendererApp" PRIVATE include/shader/parameter/textur
 target_include_directories("RendererApp" PRIVATE include/texture)
 target_include_directories("RendererApp" PRIVATE include/window)
 target_include_directories("RendererApp" PRIVATE third-party/stb/include)
-target_link_libraries("RendererApp" glfw GL libglew_static)
+target_include_directories("RendererApp" PRIVATE third-party/glad/include)
+target_link_libraries("RendererApp" glfw GL)
 
 

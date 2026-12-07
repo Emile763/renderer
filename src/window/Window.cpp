@@ -1,7 +1,7 @@
 #include "Window.h"
 #include <iostream>
-
 #include <assert.h>
+
 // Static Members Initialization
 int Window::number_of_windows = 0;
 GLFWwindow* Window::current_context_window = NULL;
@@ -37,12 +37,11 @@ Window::Window(const int& width, const int& height, const std::string title)
 
     m_window = glfwCreateWindow(m_width, m_height, m_title.c_str(), NULL, NULL);
     glfwMakeContextCurrent(m_window);
-    GLenum err = glewInit();
-    if (err != GLEW_OK)
-    {
-        std::cerr << "Error While Initializing glew: " << glewGetErrorString(err) << "\n";
+    if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress)) {
+        std::cout << "Failed to initialize OpenGL context" << std::endl;
         exit(EXIT_FAILURE);
     }
+
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glEnable(GL_BLEND);
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
